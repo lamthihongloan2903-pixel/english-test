@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Luyện Củng Cố Kiến Thức - Unit 5: Inventions</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax CDN for Mathematical and Notation Formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #0b132b;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        .text-cream {
+            color: #FFFDD0;
+        }
+        .bg-navy-card {
+            background-color: #1c2541;
+        }
+        .bg-navy-darker {
+            background-color: #0b132b;
+        }
+        .bg-navy-accent {
+            background-color: #3a506b;
+        }
+        .border-navy-light {
+            border-color: #3a506b;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b132b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3a506b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5bc0be;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-slate-900">
+
+    <!-- Header Section -->
+    <header class="bg-navy-card border-b border-navy-light sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-cream flex items-center gap-2">
+                    <i class="fa-solid font-bold fa-graduation-cap text-cyan-400"></i>
+                    Ôn luyện củng cố kiến thức
+                </h1>
+                <p class="text-slate-300 font-medium text-sm md:text-base mt-1">
+                    Bài 5: Inventions (Tiếng Anh 10 - Tiêu chuẩn Bộ Giáo Dục & Đào Tạo)
+                </p>
+            </div>
+            <div id="header-stats" class="hidden flex items-center gap-4 bg-slate-900/80 px-4 py-2 rounded-xl border border-cyan-500/30">
+                <div class="text-center">
+                    <span class="block text-xs text-slate-400">Chế độ</span>
+                    <span id="current-mode-badge" class="font-bold text-cyan-400 text-sm">Luyện tập</span>
+                </div>
+                <div class="h-8 w-px bg-slate-700"></div>
+                <div id="timer-container" class="text-center hidden">
+                    <span class="block text-xs text-slate-400">Thời gian</span>
+                    <span id="timer-display" class="font-mono text-lg font-bold text-amber-400">20:00</span>
+                </div>
+                <div id="progress-container" class="text-center">
+                    <span class="block text-xs text-slate-400">Đã làm</span>
+                    <span id="answered-count-display" class="font-bold text-emerald-400 text-sm">0/20</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+
+        <!-- VIEW 1: START SCREEN (Bắt đầu làm) -->
+        <section id="start-screen" class="bg-navy-card rounded-2xl p-6 md:p-10 border border-navy-light shadow-2xl max-w-3xl mx-auto my-6">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-cyan-500/10 text-cyan-400 rounded-full mb-4 border border-cyan-500/30">
+                    <i class="fa-solid fa-laptop-code text-4xl"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-cream">Bài kiểm tra trực tuyến: Unit 5 - Inventions</h2>
+                <p class="text-slate-300 mt-2">Hệ thống bộ câu hỏi gồm 20 câu trắc nghiệm được biên soạn chuẩn ma trận 4 mức độ phân loại.</p>
+            </div>
+
+            <!-- Test Information Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                <div class="bg-slate-900/60 p-4 rounded-xl text-center border border-slate-700/50">
+                    <span class="text-xs text-slate-400 block mb-1">Số lượng câu</span>
+                    <span class="text-xl font-bold text-white">20 câu</span>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl text-center border border-slate-700/50">
+                    <span class="text-xs text-slate-400 block mb-1">Thời gian quy định</span>
+                    <span class="text-xl font-bold text-white">20 phút</span>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl text-center border border-slate-700/50">
+                    <span class="text-xs text-slate-400 block mb-1">Thang điểm</span>
+                    <span class="text-xl font-bold text-white">\(10 \text{ điểm}\)</span>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl text-center border border-slate-700/50">
+                    <span class="text-xs text-slate-400 block mb-1">Định dạng</span>
+                    <span class="text-xl font-bold text-white">Trắc nghiệm</span>
+                </div>
+            </div>
+
+            <!-- Matrix Breakdown Table -->
+            <div class="bg-slate-900/80 rounded-xl p-5 mb-8 border border-slate-700/60">
+                <h3 class="text-sm font-semibold text-cream uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-cyan-400"></i>
+                    Ma trận phân bố cấu trúc đề thi
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs md:text-sm">
+                    <div class="p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
+                        <div class="font-bold text-base mb-1">\( \circ \text{Nhận biết} \)</div>
+                        <div>8 câu (40%)</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 text-blue-300">
+                        <div class="font-bold text-base mb-1">\( \circ \text{Thông hiểu} \)</div>
+                        <div>7 câu (35%)</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-amber-950/40 border border-amber-500/30 text-amber-300">
+                        <div class="font-bold text-base mb-1">\( \circ \text{Vận dụng} \)</div>
+                        <div>3 câu (15%)</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-purple-950/40 border border-purple-500/30 text-purple-300">
+                        <div class="font-bold text-base mb-1">\( \circ \text{Vận dụng cao} \)</div>
+                        <div>2 câu (10%)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode Selection Buttons -->
+            <div class="space-y-4">
+                <p class="text-center font-medium text-cream mb-2">Vui lòng chọn hình thức kiểm tra:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="startQuiz('practice')" class="group relative bg-emerald-600 hover:bg-emerald-500 text-white p-5 rounded-xl text-left transition-all duration-300 shadow-lg hover:shadow-emerald-500/20 border border-emerald-400/30 flex items-start gap-4">
+                        <div class="p-3 bg-emerald-700/50 rounded-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-book-open text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-lg text-white">Chế độ Luyện tập</div>
+                            <p class="text-xs text-emerald-100 mt-1">Thực hành tự do, không đếm ngược thời gian. Giúp củng cố vững chắc lý thuyết.</p>
+                        </div>
+                    </button>
+
+                    <button onclick="startQuiz('timed')" class="group relative bg-cyan-600 hover:bg-cyan-500 text-white p-5 rounded-xl text-left transition-all duration-300 shadow-lg hover:shadow-cyan-500/20 border border-cyan-400/30 flex items-start gap-4">
+                        <div class="p-3 bg-cyan-700/50 rounded-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-stopwatch text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-lg text-white">Chế độ Tính giờ</div>
+                            <p class="text-xs text-cyan-100 mt-1">Đếm ngược 20 phút, thứ tự câu hỏi được đảo ngẫu nhiên nhằm đánh giá đúng thực lực.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: DOING TEST SCREEN (Đang làm - All English Content) -->
+        <section id="doing-screen" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Questions Column (3 cols) -->
+            <div class="lg:col-span-3 space-y-6">
+                <!-- Single Question Card -->
+                <div id="question-card" class="bg-navy-card rounded-2xl p-6 md:p-8 border border-navy-light shadow-xl relative">
+                    <!-- Question Header info -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-700">
+                        <div class="flex items-center gap-3">
+                            <span id="question-number-badge" class="px-3 py-1 bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-lg font-extrabold text-sm">
+                                Question 1
+                            </span>
+                            <span id="question-level-badge" class="px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-semibold">
+                                Knowledge
+                            </span>
+                        </div>
+                        <span class="text-xs text-slate-400">Unit 5: Inventions</span>
+                    </div>
+
+                    <!-- Question Content Text -->
+                    <div id="question-text" class="text-lg md:text-xl font-medium text-white mb-6 leading-relaxed">
+                        <!-- Dynamic Question Text -->
+                    </div>
+
+                    <!-- Answer Options -->
+                    <div id="options-container" class="space-y-3">
+                        <!-- Dynamic Options loaded via JavaScript -->
+                    </div>
+
+                    <!-- Question Action Navigation -->
+                    <div class="flex items-center justify-between mt-8 pt-6 border-t border-slate-700/80">
+                        <button id="btn-prev-q" onclick="navigateQuestion(-1)" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-medium text-sm transition flex items-center gap-2 border border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-arrow-left"></i> Previous
+                        </button>
+                        
+                        <div class="flex gap-2">
+                            <button id="btn-next-q" onclick="navigateQuestion(1)" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-medium text-sm transition flex items-center gap-2 shadow-md">
+                                Next <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Navigation Sidebar (1 col) -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-navy-card rounded-2xl p-5 border border-navy-light shadow-xl sticky top-24">
+                    <h3 class="font-bold text-cream text-base mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-th text-cyan-400"></i>
+                        Question Palette
+                    </h3>
+                    
+                    <!-- 20 Question Quick Jump Grid -->
+                    <div id="question-grid" class="grid grid-cols-5 gap-2 mb-6">
+                        <!-- Dynamic grid buttons created in JS -->
+                    </div>
+
+                    <!-- Color Legend -->
+                    <div class="text-xs space-y-2 pt-4 border-t border-slate-700/70">
+                        <div class="flex items-center gap-2 text-slate-300">
+                            <span class="w-3.5 h-3.5 rounded bg-cyan-600 inline-block border border-cyan-400"></span>
+                            <span>Current Question</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-300">
+                            <span class="w-3.5 h-3.5 rounded bg-emerald-700 inline-block"></span>
+                            <span>Answered</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-300">
+                            <span class="w-3.5 h-3.5 rounded bg-slate-800 inline-block border border-slate-600"></span>
+                            <span>Unanswered</span>
+                        </div>
+                    </div>
+
+                    <!-- Finish Test Button -->
+                    <button onclick="confirmFinishQuiz()" class="w-full mt-6 py-3 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 border border-emerald-400/30">
+                        <i class="fa-solid fa-check-circle"></i>
+                        Submit Test
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: FINISHED SCREEN (Kết thúc) -->
+        <section id="results-screen" class="hidden space-y-8 max-w-4xl mx-auto">
+            <!-- Score Summary Card -->
+            <div class="bg-navy-card rounded-2xl p-6 md:p-8 border border-navy-light shadow-2xl text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full mb-3 border border-emerald-500/40">
+                    <i class="fa-solid fa-award text-3xl"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-cream">Kết Quả Kiểm Tra Trực Tuyến</h2>
+                <p class="text-slate-300 text-sm mt-1">Bài 5: Inventions - Tiếng Anh 10</p>
+
+                <!-- Final Score Display with MathJax -->
+                <div class="my-6 p-6 bg-slate-900/90 rounded-2xl border border-cyan-500/30 inline-block min-w-[280px]">
+                    <div class="text-xs uppercase tracking-widest text-slate-400 mb-2">Tổng điểm đạt được</div>
+                    <div id="final-score-mathjax" class="text-3xl md:text-4xl font-extrabold text-cyan-300 my-2">
+                        \( \text{Score} = \frac{0}{20} \times 10 = 0 \text{ điểm} \)
+                    </div>
+                    <div id="accuracy-rate-mathjax" class="text-sm font-semibold text-emerald-400 mt-2">
+                        \( \text{Accuracy} = 0\% \)
+                    </div>
+                </div>
+
+                <!-- Pedagogical Teacher Comment -->
+                <div id="teacher-assessment-box" class="p-5 rounded-xl border text-left my-4">
+                    <!-- Dynamic comment inserted here -->
+                </div>
+
+                <!-- Detailed Breakdown Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6 text-xs md:text-sm">
+                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-700">
+                        <div class="text-slate-400">Thời gian làm bài</div>
+                        <div id="time-taken-display" class="font-bold text-white text-base mt-1">00:00</div>
+                    </div>
+                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-700">
+                        <div class="text-slate-400">Số câu đúng</div>
+                        <div id="correct-count-display" class="font-bold text-emerald-400 text-base mt-1">0/20</div>
+                    </div>
+                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-700">
+                        <div class="text-slate-400">Số câu sai</div>
+                        <div id="wrong-count-display" class="font-bold text-rose-400 text-base mt-1">0/20</div>
+                    </div>
+                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-700">
+                        <div class="text-slate-400">Bỏ trống</div>
+                        <div id="skipped-count-display" class="font-bold text-amber-400 text-base mt-1">0/20</div>
+                    </div>
+                </div>
+
+                <!-- Action Retake Buttons -->
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <button onclick="resetToStart()" class="px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Làm lại bài test
+                    </button>
+                    <a href="#detailed-explanations" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl border border-slate-600 transition flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-cyan-400"></i> Xem đáp án & lời giải
+                    </a>
+                </div>
+            </div>
+
+            <!-- Detailed Explanation Section -->
+            <div id="detailed-explanations" class="bg-navy-card rounded-2xl p-6 md:p-8 border border-navy-light shadow-2xl space-y-6">
+                <h3 class="text-xl font-bold text-cream flex items-center gap-2 pb-4 border-b border-slate-700">
+                    <i class="fa-solid fa-book-bookmark text-cyan-400"></i>
+                    Bảng Đáp Án Chi Tiết & Lời Giải Sư Phạm
+                </h3>
+                
+                <div id="explanations-list" class="space-y-6">
+                    <!-- Dynamic detailed solutions rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-card border-t border-navy-light py-6 text-center text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="text-slate-300">Hệ thống Đề kiểm tra Trực tuyến Tiếng Anh 10 - Giáo viên biên soạn chuyên sâu.</p>
+            <p class="mt-1">Kiến thức tập trung chuẩn xác 100% theo nội dung Unit 5: Inventions.</p>
+        </div>
+    </footer>
+
+    <script>
+        /*
+         * QUESTION BANK MATRIX (20 Questions):
+         * Strictly based on Unit 5 PDF attachment:
+         * - 8 KNOWLEDGE (Biết): Q1 to Q8
+         * - 7 COMPREHENSION (Hiểu): Q9 to Q15
+         * - 3 APPLICATION (Vận dụng): Q16 to Q18
+         * - 2 HIGH APPLICATION (Vận dụng cao): Q19 to Q20
+        */
+        const originalQuestions = [
+            // --- MỨC ĐỘ 1: BIẾT (8 CÂU) ---
+            {
+                id: 1,
+                level: "Knowledge",
+                levelVi: "Biết",
+                question: "Which of the following 3-syllable nouns has the main stress on the FIRST syllable?",
+                options: ["invention", "computer", "tradition", "century"],
+                correct: 3,
+                explanation: "<b>Phân tích phát âm:</b><br>" +
+                             "• <b>century</b> /ˈsen.tʃər.i/: trọng âm rơi vào âm tiết thứ 1.<br>" +
+                             "• <b>invention</b> /ɪnˈven.ʃn/: trọng âm âm tiết 2.<br>" +
+                             "• <b>computer</b> /kəmˈpjuː.tə(r)/: trọng âm âm tiết 2.<br>" +
+                             "• <b>tradition</b> /trəˈdɪʃ.n/: trọng âm âm tiết 2."
+            },
+            {
+                id: 2,
+                level: "Knowledge",
+                levelVi: "Biết",
+                question: "Which 3-syllable noun has a DIFFERENT stress pattern from the others?",
+                options: ["Internet", "advantage", "chocolate", "syllable"],
+                correct: 1,
+                explanation: "<b>Phân tích quy tắc trọng âm danh từ 3 âm tiết (Unit 5):</b><br>" +
+                             "• <b>advantage</b> /ədˈvɑːn.tɪdʒ/: trọng âm âm tiết 2.<br>" +
+                             "• <b>Internet</b> /ˈɪn.tə.net/, <b>chocolate</b> /ˈtʃɒk.lət/, <b>syllable</b> /ˈsɪl.ə.bl/: đều nhấn âm tiết 1."
+            },
+            {
+                id: 3,
+                level: "Knowledge",
+                levelVi: "Biết",
+                question: "Unscramble the underlined letters to form a correct word in Unit 5: <i>'EPIQUMENT'</i>",
+                options: ["experiment", "equipment", "laboratory", "software"],
+                correct: 1,
+                explanation: "<b>Từ vựng Unit 5:</b> Các chữ cái ghép lại thành từ <b>equipment</b> (thiết bị/trang thiết bị)."
+            },
+            {
+                id: 4,
+                level: "Knowledge",
+                levelVi: "Biết",
+                question: "Complete the sentence: 'Programs and operating systems used by a computer are called ______.'",
+                options: ["hardware", "software", "laboratory", "device"],
+                correct: 1,
+                explanation: "<b>Khái niệm trong bài (CLIL - Computer hardware & software):</b> Phần mềm máy tính được gọi là <b>software</b>. Trong khi <b>hardware</b> là phần cứng."
+            },
+            {
+                id: 5,
+                level: "Knowledge",
+                levelVi: "Biết",
+                question: "Which rule is CORRECT for the Present Perfect tense?",
+                options: [
+                    "S + have/has + V-ing",
+                    "S + have/has + V3/ed",
+                    "S + was/were + V3/ed",
+                    "S + do/does + V-bare"
+                ],
+                correct: 1,
+                explanation: "<b>Cấu trúc Thì Hiện tại hoàn thành (Grammar Unit 5):</b> Cấu trúc khẳng định là <b>S + have/has + Past Participle (V3/ed)</b>."
+            },
+            {
+                id: 6,
+                level: "Knowledge",
+                levelVi: "Biết",
+                question: "Which verb is directly followed by a gerund (V-ing) according to Unit 5 grammar rules?",
+                options: ["decide", "want", "enjoy", "allow"],
+                correct: 2,
+                explanation: "<b>Danh động từ (Gerunds):</b> Động từ <b>enjoy</b> + V-ing (VD: <i>enjoy using modern devices</i>). Các từ <i>decide, want, allow</i> đi với <b>to-infinitive</b>."
+            },
+            {
+                id: 7,
+                level: "Knowledge",
+                levelVi: "Biết",
+                question: "Fill in the blank: 'Phong decided ______ science at university after discussing with his father.'",
+                options: ["study", "studying", "to study", "studied"],
+                correct: 2,
+                explanation: "<b>Cấu trúc Động từ nguyên mẫu có 'to':</b> Cấu trúc <b>decide + to-V</b> (quyết định làm gì). Do đó chọn <i>to study</i>."
+            },
+            {
+                id: 8,
+                level: "Knowledge",
+                levelVi: "Biết",
+                question: "Complete the structure: 'It is + adjective + ______.'",
+                options: ["to-infinitive", "gerund (V-ing)", "past participle (V3/ed)", "bare infinitive"],
+                correct: 0,
+                explanation: "<b>Cấu trúc nhận xét/đánh giá:</b> <b>It's + adj + to-V</b> (VD: <i>It is very convenient to study with a smartphone</i>)."
+            },
+
+            // --- MỨC ĐỘ 2: THÔNG HIỂU (7 CÂU) ---
+            {
+                id: 9,
+                level: "Comprehension",
+                levelVi: "Hiểu",
+                question: "In the conversation, Phong's dad says: 'Since laptops were invented, they ______ us to study better and work faster.'",
+                options: ["allowed", "have allowed", "allow", "are allowing"],
+                correct: 1,
+                explanation: "<b>Thì Hiện tại hoàn thành kết hợp mệnh đề 'Since':</b> Mệnh đề chứa <i>Since + quá khứ đơn</i>, mệnh đề chính dùng <b>Present Perfect (have/has + V3/ed)</b> -> <i>have allowed</i>."
+            },
+            {
+                id: 10,
+                level: "Comprehension",
+                levelVi: "Hiểu",
+                question: "Choose the sentence that correctly distinguishes between Past Simple and Present Perfect:",
+                options: [
+                    "They have just found a suitable solution to the problem.",
+                    "They just found a suitable solution since yesterday.",
+                    "They have found a suitable solution two days ago.",
+                    "They find a suitable solution since last week."
+                ],
+                correct: 0,
+                explanation: "<b>Phân biệt Thì:</b> <i>just</i> dùng trong Hiện tại hoàn thành diễn tả hành động vừa mới xảy ra (<i>have just found</i>). Các câu khác sai phối hợp từ nối thời gian (<i>ago</i> phải dùng Quá khứ đơn, <i>since</i> không đi với Quá khứ đơn lẻ)."
+            },
+            {
+                id: 11,
+                level: "Comprehension",
+                levelVi: "Hiểu",
+                question: "Which sentence correctly uses a Gerund (V-ing) as the SUBJECT of the sentence?",
+                options: [
+                    "To play computer language games on a smartphone is fun.",
+                    "Play computer language games on a smartphone is fun.",
+                    "Playing computer language games on a smartphone is fun.",
+                    "Played computer language games on a smartphone is fun."
+                ],
+                correct: 2,
+                explanation: "<b>Danh động từ làm Chủ ngữ:</b> Đứng đầu câu làm chủ ngữ đóng vai trò danh từ dùng <b>V-ing</b> (<i>Playing computer language games...</i>)."
+            },
+            {
+                id: 12,
+                level: "Comprehension",
+                levelVi: "Hiểu",
+                question: "Complete the conversation extract: <br><i>Phong: 'Some of my classmates love using educational apps. The apps allow them to communicate and learn at the same time.'</i><br><i>Dad: 'I didn't know that! There have been so many ______ inventions.'</i>",
+                options: ["valuable", "harmful", "expensive", "useless"],
+                correct: 0,
+                explanation: "<b>Ngữ cảnh từ vựng trong bài đọc Getting Started:</b> Bố Phong khen ngợi các phát minh có giá trị lớn đối với việc học -> dùng tính từ <b>valuable</b> (có giá trị/bổ ích)."
+            },
+            {
+                id: 13,
+                level: "Comprehension",
+                levelVi: "Hiểu",
+                question: "Which of the following words has the stress pattern on the THIRD syllable?",
+                options: ["afternoon", "grandfather", "computer", "invention"],
+                correct: 0,
+                explanation: "<b>Trọng âm 3 âm tiết:</b><br>" +
+                             "• <b>afternoon</b> /ˌɑːf.təˈnuːn/: trọng âm rơi vào âm tiết thứ 3.<br>" +
+                             "• <b>grandfather</b> /ˈɡræn.fɑː.ðə(r)/: âm tiết 1.<br>" +
+                             "• <b>computer</b> /kəmˈpjuː.tə(r)/, <b>invention</b> /ɪnˈven.ʃn/: âm tiết 2."
+            },
+            {
+                id: 14,
+                level: "Comprehension",
+                levelVi: "Hiểu",
+                question: "The woman is very angry because her son ______ his smartphone.",
+                options: ["loses", "has lost", "losts", "is losing"],
+                correct: 1,
+                explanation: "<b>Sử dụng Hiện tại hoàn thành:</b> Diễn tả một sự việc đã xảy ra trong quá khứ nhưng kết quả hoặc hậu quả còn ảnh hưởng trực tiếp ở hiện tại (bây giờ bà ấy đang rất giận vì con trai <i>has lost</i> điện thoại)."
+            },
+            {
+                id: 15,
+                level: "Comprehension",
+                levelVi: "Hiểu",
+                question: "Complete the gap: 'Educational apps on smartphones allow learners ______ and study effectively.'",
+                options: ["communicate", "communicating", "to communicate", "communicated"],
+                correct: 2,
+                explanation: "<b>Cấu trúc Động từ:</b> <b>allow + Object + to-Infinitive</b> (cho phép ai làm gì) -> <i>allow learners to communicate</i>."
+            },
+
+            // --- MỨC ĐỘ 3: VẬN DỤNG (3 CÂU) ---
+            {
+                id: 16,
+                level: "Application",
+                levelVi: "Vận dụng",
+                question: "Combine the two sentences into one using Present Perfect: <br><i>'Laptops were invented 20 years ago. They have completely changed our lives since then.'</i>",
+                options: [
+                    "Laptops have completely changed our lives for 20 years.",
+                    "Laptops changed our lives since 20 years.",
+                    "Laptops have changed our lives since 20 years ago.",
+                    "Laptops completely change our lives for 20 years ago."
+                ],
+                correct: 0,
+                explanation: "<b>Vận dụng chuyển đổi thì và từ chỉ thời gian:</b> Khoảng thời gian '20 years' đi với giới từ <b>for</b> trong thì Hiện tại hoàn thành: <i>have completely changed our lives for 20 years</i>."
+            },
+            {
+                id: 17,
+                level: "Application",
+                levelVi: "Vận dụng",
+                question: "Identify the underlined part that needs correction: <br><i>'Many children <u>enjoy</u> (A) <u>to use</u> (B) modern devices <u>to study</u> (C) foreign <u>languages</u> (D).'</i>",
+                options: ["A (enjoy)", "B (to use)", "C (to study)", "D (languages)"],
+                correct: 1,
+                explanation: "<b>Phân tích lỗi sai:</b> Sau động từ <b>enjoy</b> phải sử dụng danh động từ <b>V-ing</b>. Do đó <i>to use</i> (B) phải sửa thành <b>using</b>."
+            },
+            {
+                id: 18,
+                level: "Application",
+                levelVi: "Vận dụng",
+                question: "Choose the correct sentence that best expresses the situation: <br><i>'Phong has saved some money since Tet holiday. He wants to buy a device for his studies.'</i>",
+                options: [
+                    "Since Tet holiday, Phong saved money to buy a device for his studies.",
+                    "Phong has saved money since Tet holiday so that he can buy a device for his studies.",
+                    "Phong saves money since Tet holiday to buying a new laptop.",
+                    "Phong has saved money for Tet holiday because he decided buying a device."
+                ],
+                correct: 1,
+                explanation: "<b>Vận dụng tổng hợp câu:</b> Kết hợp thì Hiện tại hoàn thành (<i>has saved... since Tet</i>) và mệnh đề chỉ mục đích (<i>so that he can buy...</i>) đúng chuẩn ngữ pháp và ngữ nghĩa bài học."
+            },
+
+            // --- MỨC ĐỘ 4: VẬN DỤNG CAO (2 CÂU) ---
+            {
+                id: 19,
+                level: "High Application",
+                levelVi: "Vận dụng cao",
+                question: "Read the context and choose the option that correctly completes ALL gaps (1) and (2): <br><i>'Since the Internet was invented, scientists (1) ______ in laboratories to create modern software. Nowadays, (2) ______ educational apps helps students learn faster.'</i>",
+                options: [
+                    "(1) worked | (2) to use",
+                    "(1) have worked | (2) using",
+                    "(1) has worked | (2) use",
+                    "(1) work | (2) used"
+                ],
+                correct: 1,
+                explanation: "<b>Phân tích vận dụng cao lồng ghép:</b><br>" +
+                             "• Vị trí (1): Mệnh đề chứa 'Since + quá khứ đơn', mệnh đề chính dùng Present Perfect với chủ ngữ số nhiều 'scientists' -> <b>have worked</b>.<br>" +
+                             "• Vị trí (2): Làm chủ ngữ đứng đầu câu diễn đạt hành động -> dùng Danh động từ (Gerund) <b>using</b>."
+            },
+            {
+                id: 20,
+                level: "High Application",
+                levelVi: "Vận dụng cao",
+                question: "Which of the following sentences is BOTH grammatically correct and closest in meaning to: <br><i>'It is very convenient for learners to use educational apps on smartphones.'</i>",
+                options: [
+                    "Learners find it convenient using educational apps on smartphones.",
+                    "Using educational apps on smartphones is very convenient for learners.",
+                    "Learners have convenient to use educational apps on smartphones.",
+                    "To using educational apps on smartphones has been convenient for learners."
+                ],
+                correct: 1,
+                explanation: "<b>Vận dụng cao biến đổi cấu trúc tương đương:</b> Cấu trúc <i>'It is + adj + for sb + to-V'</i> tương đương hoàn toàn về nghĩa với cấu trúc biến Gerund làm chủ ngữ <i>'V-ing + is + adj + for sb'</i> (<i>Using educational apps on smartphones is very convenient for learners</i>)."
+            }
+        ];
+
+        let currentQuestions = [...originalQuestions];
+        let quizMode = 'practice'; // 'practice' or 'timed'
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(20).fill(null);
+        let timerInterval = null;
+        let timeRemaining = 1200; // 20 minutes in seconds
+        let timeSpent = 0;
+
+        function startQuiz(mode) {
+            quizMode = mode;
+            currentQuestionIndex = 0;
+            userAnswers = new Array(20).fill(null);
+            timeSpent = 0;
+
+            // Prepare Question Set
+            if (quizMode === 'timed') {
+                // Shuffle questions for timed exam mode
+                currentQuestions = [...originalQuestions].sort(() => Math.random() - 0.5);
+                timeRemaining = 1200; // 20 mins
+                startTimer();
+                document.getElementById('current-mode-badge').textContent = 'Tính giờ (20 phút)';
+                document.getElementById('timer-container').classList.remove('hidden');
+            } else {
+                currentQuestions = [...originalQuestions];
+                document.getElementById('current-mode-badge').textContent = 'Luyện tập (Tự do)';
+                document.getElementById('timer-container').classList.add('hidden');
+            }
+
+            // Switch UI Views
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('doing-screen').classList.remove('hidden');
+            document.getElementById('header-stats').classList.remove('hidden');
+
+            // Render Palette and First Question
+            renderQuestionPalette();
+            loadQuestion(0);
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                timeSpent++;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Đã hết thời gian 20 phút làm bài! Hệ thống sẽ tự động nộp bài.");
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const formatted = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timer-display').textContent = formatted;
+        }
+
+        function renderQuestionPalette() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            currentQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `palette-btn-${idx}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+                btn.className = getPaletteBtnClass(idx);
+                grid.appendChild(btn);
+            });
+            updateAnsweredCount();
+        }
+
+        function getPaletteBtnClass(idx) {
+            const isCurrent = idx === currentQuestionIndex;
+            const isAnswered = userAnswers[idx] !== null;
+
+            let base = "h-10 w-full rounded-lg font-bold text-xs flex items-center justify-center transition border ";
+            if (isCurrent) {
+                return base + "bg-cyan-600 text-white border-cyan-300 ring-2 ring-cyan-400";
+            } else if (isAnswered) {
+                return base + "bg-emerald-700 text-white border-emerald-500";
+            } else {
+                return base + "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700";
+            }
+        }
+
+        function loadQuestion(index) {
+            currentQuestionIndex = index;
+            const q = currentQuestions[index];
+
+            // Badges & Labels
+            document.getElementById('question-number-badge').textContent = `Question ${index + 1} of 20`;
+            const levelBadge = document.getElementById('question-level-badge');
+            levelBadge.textContent = `${q.level} (${q.levelVi})`;
+            
+            // Color level badge
+            if(q.levelVi === 'Biết') levelBadge.className = "px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-semibold";
+            else if(q.levelVi === 'Hiểu') levelBadge.className = "px-3 py-1 bg-blue-500/20 text-blue-300 border border-blue-500/40 rounded-lg text-xs font-semibold";
+            else if(q.levelVi === 'Vận dụng') levelBadge.className = "px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-lg text-xs font-semibold";
+            else levelBadge.className = "px-3 py-1 bg-purple-500/20 text-purple-300 border border-purple-500/40 rounded-lg text-xs font-semibold";
+
+            // Question text
+            document.getElementById('question-text').innerHTML = q.question;
+
+            // Options container
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const optionLetters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, optIdx) => {
+                const isSelected = userAnswers[index] === optIdx;
+                const optBtn = document.createElement('div');
+                optBtn.onclick = () => selectOption(optIdx);
+                optBtn.className = `p-4 rounded-xl border cursor-pointer transition-all flex items-center gap-4 ${
+                    isSelected 
+                    ? 'bg-cyan-950/80 border-cyan-400 text-cyan-200 ring-1 ring-cyan-400' 
+                    : 'bg-slate-900/60 border-slate-700/80 hover:bg-slate-800/80 text-slate-200'
+                }`;
+
+                optBtn.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg font-bold flex items-center justify-center text-sm ${
+                        isSelected ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-400 border border-slate-600'
+                    }">${optionLetters[optIdx]}</div>
+                    <div class="text-sm md:text-base flex-grow">${opt}</div>
+                `;
+                optionsContainer.appendChild(optBtn);
+            });
+
+            // Update Navigation Buttons
+            document.getElementById('btn-prev-q').disabled = (index === 0);
+            const nextBtn = document.getElementById('btn-next-q');
+            if (index === currentQuestions.length - 1) {
+                nextBtn.innerHTML = 'Review <i class="fa-solid fa-flag"></i>';
+            } else {
+                nextBtn.innerHTML = 'Next <i class="fa-solid fa-arrow-right"></i>';
+            }
+
+            // Refresh Palette highlights
+            renderQuestionPalette();
+
+            // Re-render MathJax formulas if any present
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function selectOption(optIndex) {
+            userAnswers[currentQuestionIndex] = optIndex;
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function navigateQuestion(direction) {
+            const newIndex = currentQuestionIndex + direction;
+            if (newIndex >= 0 && newIndex < currentQuestions.length) {
+                loadQuestion(newIndex);
+            }
+        }
+
+        function jumpToQuestion(index) {
+            loadQuestion(index);
+        }
+
+        function updateAnsweredCount() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            document.getElementById('answered-count-display').textContent = `${answered}/20`;
+        }
+
+        function confirmFinishQuiz() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            if (answered < 20) {
+                if (confirm(`Bạn mới hoàn thành ${answered}/20 câu hỏi. Bạn có chắc chắn muốn nộp bài sớm không?`)) {
+                    finishQuiz();
+                }
+            } else {
+                if (confirm("Bạn có chắc chắn muốn kết thúc và nộp bài kiểm tra?")) {
+                    finishQuiz();
+                }
+            }
+        }
+
+        function finishQuiz() {
+            if (timerInterval) clearInterval(timerInterval);
+
+            let correctCount = 0;
+            let wrongCount = 0;
+            let skippedCount = 0;
+
+            currentQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === null) {
+                    skippedCount++;
+                } else if (userAnswers[idx] === q.correct) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const score = (correctCount / 20) * 10;
+            const accuracy = Math.round((correctCount / 20) * 100);
+
+            // Update MathJax score display
+            document.getElementById('final-score-mathjax').innerHTML = 
+                `\\( \\text{Score} = \\frac{${correctCount}}{20} \\times 10 = ${score.toFixed(1)} \\text{ điểm} \\)`;
+            document.getElementById('accuracy-rate-mathjax').innerHTML = 
+                `\\( \\text{Accuracy} = ${accuracy}\\% \\)`;
+
+            // Update Statistics Grid
+            document.getElementById('correct-count-display').textContent = `${correctCount}/20`;
+            document.getElementById('wrong-count-display').textContent = `${wrongCount}/20`;
+            document.getElementById('skipped-count-display').textContent = `${skippedCount}/20`;
+
+            const mins = Math.floor(timeSpent / 60);
+            const secs = timeSpent % 60;
+            document.getElementById('time-taken-display').textContent = `${mins} phút ${secs} giây`;
+
+            // Generate Pedagogical Comment
+            const teacherBox = document.getElementById('teacher-assessment-box');
+            let feedbackTitle = "";
+            let feedbackText = "";
+            let bgClass = "";
+
+            if (score >= 9.0) {
+                feedbackTitle = "Xuất sắc! (Excellent Achievement)";
+                feedbackText = "Thầy/Cô rất tự hào về kết quả của em! Em đã nắm vững toàn bộ kiến thức trọng tâm Unit 5 (Inventions), từ trọng âm danh từ 3 âm tiết, thì Hiện tại hoàn thành đến cấu trúc Danh động từ & Động từ nguyên mẫu. Hãy tiếp tục phát huy tinh thần học tập tuyệt vời này!";
+                bgClass = "bg-emerald-950/60 border-emerald-500/50 text-emerald-200";
+            } else if (score >= 7.0) {
+                feedbackTitle = "Ká - Giỏi! (Good Performance)";
+                feedbackText = "Em đã có nền tảng kiến thức rất tốt về Unit 5. Một số câu hỏi Vận dụng cao cần đọc kỹ ngữ cảnh bài đọc và sự phối hợp thì ngữ pháp. Hãy xem chi tiết lời giải phía dưới để hoàn thiện các câu chưa đúng nhé!";
+                bgClass = "bg-cyan-950/60 border-cyan-500/50 text-cyan-200";
+            } else if (score >= 5.0) {
+                feedbackTitle = "Đạt yêu cầu! (Fair Effort)";
+                feedbackText = "Em đã đạt mức điểm trung bình khá. Tuy nhiên, em cần xem lại lý thuyết về dấu hiệu nhận biết thì Hiện tại hoàn thành (since/for), phân biệt V-ing / to-V và quy tắc trọng âm 3 âm tiết trong SGK Tiếng Anh 10 Unit 5.";
+                bgClass = "bg-amber-950/60 border-amber-500/50 text-amber-200";
+            } else {
+                feedbackTitle = "Cần cố gắng nhiều hơn! (Needs Improvement)";
+                feedbackText = "Kết quả bài kiểm tra cho thấy em chưa nắm chắc kiến thức Unit 5: Inventions. Em hãy dành thời gian đọc lại bài thoại 'Getting Started', học thuộc từ vựng phần Vocabulary và làm lại bài kiểm tra này ở chế độ Luyện tập nhé!";
+                bgClass = "bg-rose-950/60 border-rose-500/50 text-rose-200";
+            }
+
+            teacherBox.className = `p-5 rounded-xl border text-left my-4 ${bgClass}`;
+            teacherBox.innerHTML = `
+                <div class="font-bold text-lg mb-1 flex items-center gap-2">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    Đánh giá & Nhận xét của Giáo viên: ${feedbackTitle}
+                </div>
+                <p class="text-sm leading-relaxed">${feedbackText}</p>
+            `;
+
+            // Render Detailed Explanations
+            renderDetailedExplanations();
+
+            // Switch to Results Screen
+            document.getElementById('doing-screen').classList.add('hidden');
+            document.getElementById('header-stats').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            // Trigger MathJax render
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function renderDetailedExplanations() {
+            const listContainer = document.getElementById('explanations-list');
+            listContainer.innerHTML = '';
+
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            currentQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+                const isSkipped = userAns === null;
+
+                let statusBadge = '';
+                if (isCorrect) {
+                    statusBadge = '<span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold"><i class="fa-solid fa-check"></i> Đúng</span>';
+                } else if (isSkipped) {
+                    statusBadge = '<span class="px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-lg text-xs font-bold"><i class="fa-solid fa-minus"></i> Bỏ trống</span>';
+                } else {
+                    statusBadge = '<span class="px-3 py-1 bg-rose-500/20 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold"><i class="fa-solid fa-xmark"></i> Sai</span>';
+                }
+
+                const card = document.createElement('div');
+                card.className = "p-5 rounded-xl bg-slate-900/80 border border-slate-700 space-y-3";
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-cream">Câu ${idx + 1}:</span>
+                            <span class="text-xs text-slate-400">[\( \circ \text{Mức độ: ${q.levelVi}} \)]</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+
+                    <div class="text-slate-100 font-medium">${q.question}</div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm my-2">
+                        ${q.options.map((opt, oIdx) => {
+                            let optStyle = "p-2.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300";
+                            if (oIdx === q.correct) {
+                                optStyle = "p-2.5 rounded-lg border border-emerald-500/60 bg-emerald-950/40 text-emerald-200 font-semibold";
+                            } else if (oIdx === userAns && !isCorrect) {
+                                optStyle = "p-2.5 rounded-lg border border-rose-500/60 bg-rose-950/40 text-rose-200 line-through";
+                            }
+                            return `<div class="${optStyle}"><b>${optionLetters[oIdx]}.</b> ${opt}</div>`;
+                        }).join('')}
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800/80 text-xs md:text-sm text-slate-300 mt-3 leading-relaxed">
+                        <div class="font-bold text-cyan-400 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Lời giải chi tiết:
+                        </div>
+                        <div>${q.explanation}</div>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function resetToStart() {
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('doing-screen').classList.add('hidden');
+            document.getElementById('header-stats').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
